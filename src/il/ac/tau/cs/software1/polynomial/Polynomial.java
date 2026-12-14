@@ -24,9 +24,9 @@ public class Polynomial {
 	 */
 	public Polynomial(double[] coefficients) {
 		int len = coefficients.length;
-		Polynomial arr = new Polynomial();
+		double[] arr = new double[len];
 		for (int x =0; x< len ; x++ ){
-			arr.setCoefficient(x, getCoefficient(x));
+			arr[x] = coefficients[x];
 		}
 		this.poly = arr;
 	}
@@ -69,14 +69,15 @@ public class Polynomial {
 	 */
 	public void setCoefficient(int n, double c) {
 		int len = this.poly.length;
-		if(n> len){
-			double arr[] = new double[n];
-			for (int x =0 ;x < len; x++){
+		double[] arr = new double[Math.max(n, len)];
+			for (int x =0 ;x < arr.length; x++){
+				if(x==n){
+					arr[n] = c;
+				}
 				arr[x] = this.poly [x];
 			}
-		}
+		
 		this.poly = arr;
-		this.poly[n] = c;
 	}
 
 	/*
@@ -85,7 +86,7 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		int len = max (this.poly.length, polynomial.length);
+		int len = Math.max (this.poly.length, polynomial.poly.length);
 		Polynomial arr = new Polynomial();
 
 		for (int x=0; x< len; x++){
@@ -144,7 +145,7 @@ public class Polynomial {
 	public boolean isExtrema(double x) {
 		Polynomial fDeriv = getFirstDerivation();
 		if (fDeriv.computePolynomial(x) ==0){
-			Polynomial sDeriv = fDriv.getFirstDerivation();
+			Polynomial sDeriv = fDeriv.getFirstDerivation();
 			if (sDeriv.computePolynomial(x) !=0){
 				return true;
 			}
