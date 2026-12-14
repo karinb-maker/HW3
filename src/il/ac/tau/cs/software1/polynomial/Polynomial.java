@@ -73,6 +73,7 @@ public class Polynomial {
 			for (int x =0 ;x < arr.length; x++){
 				if(x==n){
 					arr[n] = c;
+					
 				}
 				arr[x] = this.poly [x];
 			}
