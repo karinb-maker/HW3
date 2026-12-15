@@ -13,15 +13,17 @@ public class A {
 	}
 
 	public static void printA(B b) {
-		/* complete */
+		B b1 = new B(b, "");
+		
 	}
 
 	public void printA2() {
-		/* complete */ 
+		b.foo(b); 
 	}
 
 	public static void printA3(A a) {
-		/* complete */
+		
+		
 	}
 	
 }

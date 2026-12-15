@@ -36,7 +36,6 @@ public class B {
 		System.out.println(this.s1);
 	}
 
-
 	private void methodD() {
 		System.out.println(s2);
 	}
