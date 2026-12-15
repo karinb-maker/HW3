@@ -13,17 +13,17 @@ public class A {
 	}
 
 	public static void printA(B b) {
-		B b1 = new B(b, "");
+		 B b1 = new B(b, "");
 
 	}
 
 	public void printA2() {
-		b.foo(b);
+		this.b.foo(this.b);
 	}
 
 	public static void printA3(A a) {
-		B b2 = a.b;
-		b2.methodB(b2);
+		B btemp = a.b;
+		btemp.methodB(btemp);
 
 	}
 	
