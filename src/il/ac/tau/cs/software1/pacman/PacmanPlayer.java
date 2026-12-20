@@ -1,9 +1,9 @@
 package il.ac.tau.cs.software1.pacman;
 
+import il.ac.tau.cs.software1.components.ImageComponent;
 import il.ac.tau.cs.software1.core.*;
 import il.ac.tau.cs.software1.inventory.Inventory;
 import il.ac.tau.cs.software1.inventory.InventoryComponent;
-import il.ac.tau.cs.software1.components.ImageComponent;
 import il.ac.tau.cs.software1.math.Vector2;
 
 public class PacmanPlayer extends PacmanGameObject {
