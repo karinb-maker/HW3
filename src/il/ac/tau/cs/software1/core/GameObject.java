@@ -14,7 +14,7 @@ public abstract class GameObject {
 
 	
 
-	private ArrayList<IComponent> components;
+	private ArrayList<IComponent> components = new ArrayList<>();
 
 	private boolean shouldDelete = false;
 
@@ -34,7 +34,11 @@ public abstract class GameObject {
 
 	// Adds the given component to this object
 	public void addComponent(IComponent component) {
-		this.components.add(component);
+		if(component!= null){
+			this.components.add(component);
+			
+		}
+		
 	}
 
 	// Returns the first component of this object (in the order in which the components were

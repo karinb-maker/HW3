@@ -18,7 +18,7 @@ public class InventoryComponent implements IComponent {
 	private float maxWeight = INITIAL_MAX_WEIGHT;
 
 	public Inventory getInventory() {
-		return inventory;
+		return this.inventory;
 	}
 
 	public Vector2 getInventoryPosition() {
