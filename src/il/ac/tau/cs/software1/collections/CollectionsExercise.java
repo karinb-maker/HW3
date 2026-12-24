@@ -46,10 +46,14 @@ public class CollectionsExercise {
                     public int compare(Integer o1, Integer o2) {
                         double cos1 = Math.cos(o1 % p);
 						double cos2 = Math.cos(o2 % p);
-						if ( cos1<= cos2){
-							return 1;
+						if ( cos1< cos2){
+							return -1;
 						}
-						return -1;
+						else if (cos1 == cos2){
+							return 0;
+						}
+						
+						return 1;
                     }
 			
 		};
