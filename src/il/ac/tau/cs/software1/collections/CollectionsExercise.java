@@ -2,6 +2,7 @@ package il.ac.tau.cs.software1.collections;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -25,6 +26,9 @@ public class CollectionsExercise {
 					map.replace(k, map.get(k)+1);
 				}
 				else{
+					if ( elem.get(k) != null && elem.get(k).isEmpty() ){
+						map.put(k, 0);
+					}
 					map.put(k, 1);
 				}
 				
@@ -61,8 +65,10 @@ public class CollectionsExercise {
 		for (int elem : lst) {
 			lstCopy.add(elem);
 		}
-		lstCopy.sort(comp);
+		Collections.sort(lstCopy, comp);
+
 		return lstCopy;
+		
 	}
 
    
