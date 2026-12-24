@@ -19,18 +19,22 @@ public class CollectionsExercise {
 	 */
 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14
 		Map<Character, Integer> map = new HashMap <Character, Integer>();
+		Map<Character, Set<String>> temPmap = new HashMap <Character,Set<String>>();
+
 		for (Map<Character, Set<String>> elem : mapsList) {
 			Set <Character> keys = elem.keySet();
 			for (char k : keys) {
 				if(map.containsKey(k)){
-					map.replace(k, map.get(k)+1);
+					if(temPmap.get(k).equals(elem.get(k))){
+						map.replace(k, map.get(k)+1);
+					}
+					
 				}
 				else{
-					if ( elem.get(k) != null && elem.get(k).isEmpty() ){
-						map.put(k, 0);
-					}
-					map.put(k, 1);
+					temPmap.put(k,elem.get(k));
+					map.put(k, 0);
 				}
+				
 				
 			}
 
