@@ -72,6 +72,7 @@ public class Polynomial {
 		double[] arr = new double[Math.max(n+1, len)];
 			for (int x =0 ;x < arr.length; x++){
 				
+				
 				if(x==n){
 					arr[n] = c;
 					
