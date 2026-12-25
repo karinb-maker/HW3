@@ -25,55 +25,28 @@ public class CollectionsExercise {
 
 	 for (Map<Character, Set<String>> dic : mapsList) {
 		// for each dictionary
-		for (Character key : dic.keySet()) {
-			Map<String, Integer> tempMap = new HashMap<String,Integer>() ;
-			if(dic.get(key)!= null){
-			if(!counterMap.containsKey(key)){
-				//new one
-					int val =1;
-					if(dic.get(key).toString() ==""){
-						val =0;
-					}
-					tempMap.put(dic.get(key).toString(), val);
-					counterMap.put(key, tempMap);
-			}
-			else{
+		 for (Map.Entry<Character, Set<String>> entry : dic.entrySet()) {
+			// for each mini map
+       		 Character character = entry.getKey();
 
-				//exists
-				tempMap = counterMap.get(key);
-				if(tempMap.containsKey(dic.get(key).toString())){
-					tempMap.replace(dic.get(key).toString(), tempMap.get(dic.get(key).toString()), tempMap.get(dic.get(key).toString())+1);
-					counterMap.replace(key, tempMap);
+      		  Map<String, Integer> counts = counterMap.computeIfAbsent(character, key -> new HashMap<>());
+
+      	 	 for (String value : entry.getValue()) {
+				if (value ==""){
+					counts.put(value, 0);
 				}
 				else{
-					int val =1;
-					if(dic.get(key).toString() ==""){
-						val =0;
-					}
-					tempMap.put(dic.get(key).toString(), val);
-					counterMap.put(key, tempMap);
-				}
-
-
-			}
-		 }
-
-		 }
+            	counts.put(value, counts.getOrDefault(value, 0) + 1);}
+        		}
+   		 }
 			
-		}
-		for (Character key : counterMap.keySet()) {
-			Map<String, Integer> values = counterMap.get(key);
-			int max =0;
-			for (String keyStr : values.keySet()){
-				if (values.get(keyStr) > max){
-					max = values.get(keyStr);
-				}
-
-			}
-			map.put(key, max);
-
-
-			
+	}
+		for (Map.Entry<Character, Map<String, Integer>> entry: counterMap.entrySet()) {
+   			 int maxCount = 0;
+   			 for (int count : entry.getValue().values()) {
+     			   maxCount = Math.max(maxCount, count);
+   			 }
+    		map.put(entry.getKey(), maxCount);
 		}
 
 	
