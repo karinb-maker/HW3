@@ -55,7 +55,7 @@ public class Polynomial {
 	 */
 	public double getCoefficient(int n) {
 		int len = this.poly.length;
-		if (n> len){
+		if (n>= len){
 			return 0.0;
 		}
 		return this.poly[n];
@@ -69,13 +69,15 @@ public class Polynomial {
 	 */
 	public void setCoefficient(int n, double c) {
 		int len = this.poly.length;
-		double[] arr = new double[Math.max(n, len)];
+		double[] arr = new double[Math.max(n+1, len)];
 			for (int x =0 ;x < arr.length; x++){
+				
 				if(x==n){
 					arr[n] = c;
 					
 				}
-				arr[x] = this.poly [x];
+				else{
+				arr[x] = this.poly [x];}
 			}
 		
 		this.poly = arr;
@@ -116,7 +118,7 @@ public class Polynomial {
 	public double computePolynomial(double x) {
 		double sum =0.0;
 
-		for (int a =0; a< poly.length; x++){
+		for (int a =0; a< poly.length; a++){
 			sum += getCoefficient(a )* 	Math.pow(x, a);
 		}
 		return sum;
