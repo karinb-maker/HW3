@@ -32,12 +32,9 @@ public class CollectionsExercise {
       		  Map<String, Integer> counts = counterMap.computeIfAbsent(character, key -> new HashMap<>());
 
       	 	 for (String value : entry.getValue()) {
-				if (value ==null){
-					counts.put(value, 0);
-				}
-				else{
+				
             	counts.put(value, counts.getOrDefault(value, 0) + 1);}
-        		}
+        		
    		 }
 			
 	}
