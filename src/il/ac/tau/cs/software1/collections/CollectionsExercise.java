@@ -1,5 +1,6 @@
 package il.ac.tau.cs.software1.collections;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -18,29 +19,51 @@ public class CollectionsExercise {
 	 * @post: the given list and the maps in it are not changed
 	 */
 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14
-		Map<Character, Integer> map = new HashMap <Character, Integer>();
-		Map<Character, Set<String>> temPmap = new HashMap <Character,Set<String>>();
+	 
+	 Map<Character, Map<String, Integer>> counterMap = new HashMap<>();
+	 Map<Character, Integer> map = new HashMap<>();
 
-		for (Map<Character, Set<String>> elem : mapsList) {
-			Set <Character> keys = elem.keySet();
-			for (char k : keys) {
-				if(map.containsKey(k)){
-					if(temPmap.get(k).equals(elem.get(k))){
-						map.replace(k, map.get(k)+1);
+	 for (Map<Character, Set<String>> dic : mapsList) {
+		// for each dictionary
+		for (Character key : dic.keySet()) {
+			Map<String, Integer> tempMap = new HashMap<String,Integer>() ;
+			if(dic.get(key)!= null){
+			if(!counterMap.containsKey(key)){
+				//new one
+					int val =1;
+					if(dic.get(key).toString() ==""){
+						val =0;
 					}
-					
+					tempMap.put(dic.get(key).toString(), val);
+					counterMap.put(key, tempMap);
+			}
+			else{
+
+				//exists
+				tempMap = counterMap.get(key);
+				if(tempMap.containsKey(dic.get(key).toString())){
+					tempMap.replace(dic.get(key).toString(), tempMap.get(dic.get(key).toString()), tempMap.get(dic.get(key).toString())+1);
+					counterMap.replace(key, tempMap);
 				}
 				else{
-					temPmap.put(k,elem.get(k));
-					map.put(k, 0);
+					int val =1;
+					if(dic.get(key).toString() ==""){
+						val =0;
+					}
+					tempMap.put(dic.get(key).toString(), val);
+					counterMap.put(key, tempMap);
 				}
-				
-				
+
+
 			}
+		}
 
 		}
-		
-		return map;
+			
+		}
+	
+	 return map;
+
 	}
 
 	/*
