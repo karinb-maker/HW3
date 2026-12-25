@@ -56,11 +56,26 @@ public class CollectionsExercise {
 
 
 			}
-		}
+		 }
 
-		}
+		 }
 			
 		}
+		for (Character key : counterMap.keySet()) {
+			Map<String, Integer> values = counterMap.get(key);
+			int max =0;
+			for (String keyStr : values.keySet()){
+				if (values.get(keyStr) > max){
+					max = values.get(keyStr);
+				}
+
+			}
+			map.put(key, max);
+
+
+			
+		}
+
 	
 	 return map;
 
