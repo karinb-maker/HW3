@@ -72,13 +72,17 @@ public class Polynomial {
 		double[] arr = new double[Math.max(n+1, len)];
 			for (int x =0 ;x < arr.length; x++){
 				
-				
 				if(x==n){
 					arr[n] = c;
-					
+				}
+				else if(x<len){
+					arr[x] = this.poly[x];
+
 				}
 				else{
-				arr[x] = this.poly [x];}
+					arr[x] =0;
+				}
+			
 			}
 		
 		this.poly = arr;
